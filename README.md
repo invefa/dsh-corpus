@@ -35,6 +35,8 @@ There are four answers: allow once, allow for this session, allow for good, deny
 
 The wait is 120 seconds by default and can be changed in settings, with 0 meaning no limit. The queue holds 20 entries; beyond that a new command is refused rather than silently passed. A call cancelled while waiting is recorded as cancelled instead of leaving a question nobody can answer.
 
+While anything waits, a line stays above the input box: how many commands are queued, the command being held, the seconds left, and both answers, with a button that opens the approval page. With twenty seconds left the line turns into a countdown and takes the primary text colour, so a decision never depends on opening the panel first.
+
 ### After a stop
 
 Every stop asks the model to say what the command does, why it was stopped and whether a safer form exists before it goes further; retrying the same command, or an equivalent one, before that explanation is discouraged. The answer is kept with the waiting entry and in the history, and it can be expanded on the page.
@@ -67,7 +69,23 @@ An installation running from source is not replaced: the page says to update it 
 
 ### Two surfaces
 
-The panel opens as a page or as a small window beside the chat. Both read the same state, so the selected rule and the open blocks survive the switch. The tab shows how many commands are waiting and disappears at zero, and a new command raises a notice that jumps to the page and stays dismissed once closed.
+The panel opens as a page or as a small window beside the chat. Both read the same state, so the selected rule and the open blocks survive the switch. The tab shows how many commands are waiting and disappears at zero; while anything waits, the line above the input box carries the two answers, so the panel does not have to be open first. The notice inside the panel appears only while the panel is open, and a dismissed entry does not come back.
+
+## Supported builds
+
+Patches are grouped per host build, one table per version. The repository carries these:
+
+| Build | Notes |
+| --- | --- |
+| 0.3.0-rc.2 | The build the table is verified against today |
+| 0.3.0-rc.1 | Carries the same host text, so it reuses the same starting points |
+| 0.2.2-rc.5 | Verified with a runtime snapshot |
+| 0.2.2-rc.3 | The base table; every other build describes its differences against this one |
+| 0.2.2-rc.1 | For older installations |
+
+No manual switch is needed. The automatic choice matches the installed build exactly, a build the table has never seen falls back to the newest one and the page reports the drift, and naming a build by hand keeps that choice.
+
+Both the desktop and the web surface are covered; they differ in when a patch takes effect. On web a write is live at once. On desktop the handover has to run first, because the archive wins for as long as it exists.
 
 ## Install
 
@@ -88,7 +106,7 @@ Remove the plugin from the profile, delete its folder, and restart the host.
 ## Requirements
 
 - Windows.
-- A DeepSeek Harness desktop installation the release targets.
+- DeepSeek Harness desktop, builds 0.2.2-rc.1 through 0.3.0-rc.2; verified against 0.3.0-rc.2.
 
 ## Release notes
 
