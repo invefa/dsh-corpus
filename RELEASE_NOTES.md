@@ -2,6 +2,56 @@
 
 [简体中文](RELEASE_NOTES.zh-CN.md)
 
+## [0.25.3] - 2026-12-14
+
+### Fixed
+
+- The application comes back after a handoff. It was started from the task that performed the swap,
+  which has no visible desktop of its own, so the window never appeared where the operator could use
+  it. The launch now goes through the shell of the signed-in session.
+- The new process no longer loses the race against the single instance lock: the shell is given a
+  moment to leave, and the application is started a second time if the first attempt is not there.
+  A swap that ends with the app closed is what leaves an operator starting it by hand.
+
+## [0.25.2] - 2026-12-14
+
+### Fixed
+
+- Handing off now actually runs. The launcher wrote its files and then nothing happened: this
+  machine refuses a script host and PowerShell started over WMI, so the helper never executed. The
+  swap now runs as a scheduled task, which starts outside the desktop process and shows no window.
+- The engine reported a missing helper routine while starting the swap, so a click could fail before
+  the files were even written.
+
+## [0.25.1] - 2026-12-14
+
+### Fixed
+
+- The table for 0.3.0-rc.2 now inherits the previous build's starting points. An overlay is written
+  against the base table, not against the build before it, so an empty one sent every entry back to
+  anchors this build no longer carries and six of them read as not applicable.
+- The precheck no longer refuses the whole run over a row with nothing to do. One obsolete entry used
+  to block the other twenty-eight; rows that cannot be worked are listed as skipped and the rest are
+  written.
+
+## [0.25.0] - 2026-12-14
+
+### Added
+
+- The table covers the 0.3.0-rc.2 release. Its anchors were compared with the previous build: the
+  same entries match and the same entries have no target, so no starting point changed.
+
+### Fixed
+
+- The handoff no longer reports an error before it starts. The desktop shell closed its host with a
+  failure dialog whatever the exit code, and the two entries that repair that behaviour and the
+  Explorer launch fallback were outside the set the panel applies, so they never took effect. Both
+  are applied now, which is what removes the dialog on every later handoff.
+- The handoff waits for the host to leave before ending the shell, instead of killing it under the
+  shell's feet, and the waits are polls rather than fixed pauses, so the swap starts sooner.
+- The swap runs behind a launcher that opens no window, so no console is left on screen after the
+  application comes back.
+
 ## [0.24.0] - 2026-12-14
 
 ### Added
