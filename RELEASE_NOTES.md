@@ -2,6 +2,77 @@
 
 [简体中文](RELEASE_NOTES.zh-CN.md)
 
+## [0.24.0] - 2026-12-14
+
+### Added
+
+- The patch table covers the shipped 0.3.0 build. Fourteen entries gained a starting point for the
+  text this build carries, or moved to the package that now owns it; three locations the table had
+  never named are resolved, including a shared chunk whose file name changes with each build.
+  Applying to that build reports 35 in place, 3 already written, none failed.
+
+### Changed
+
+- Eight entries have nothing to do on this build and say so instead of looking like missing files:
+  the host now ships the wording they used to write, conversation rewind was removed, the prompt
+  renderer left the loop, the desktop shell no longer builds an update script template, and the
+  terminal wait is already the official default.
+
+## [0.23.0] - 2026-12-14
+
+### Added
+
+- The patch table covers the next host build. Seven entries whose target text changed carry a
+  second starting point, so the same rule lands on both builds; one entry moved to the package that
+  now owns its anchor. Against that build, 35 entries apply, three are already in place, and none
+  fails.
+- The table now follows the installed build. Asking for the automatic choice selects the table
+  written for the build that is actually there; a build the table has never seen still falls back
+  to the newest one, and naming a build by hand keeps that choice.
+
+### Changed
+
+- One entry has no anchor left in the next build: the prompt is no longer rendered inside the loop,
+  so the hang it guarded against cannot occur. It stays listed and reads as not applicable.
+
+## [0.22.3] - 2026-11-22
+
+### Changed
+
+- The two icons in a diff header are one group: two pixels apart inside, the same distance from the
+  row's last label that its own labels use, and inset from the right edge as far as the left one is.
+  They also keep their size when the row gets narrow instead of being squeezed.
+- The open glyph is drawn inside a smaller frame with a shorter arrow, so it weighs the same as the
+  wrap glyph beside it.
+
+## [0.22.2] - 2026-11-22
+
+### Changed
+
+- The open action beside a diff is an arrow leaving a frame instead of a word, in the same square
+  button as the wrap switch, so the two read as one toolbar. A target that cannot be opened stays
+  dimmed, and the wording moved to the tooltip.
+
+## [0.22.1] - 2026-11-22
+
+### Changed
+
+- The wrap switch on a diff is a glyph instead of a word: two line shapes that differ at a glance,
+  in a square button the size of the host's own toolbar buttons. The label moved to the tooltip.
+
+## [0.22.0] - 2026-11-21
+
+### Added
+
+- A waiting command is now visible from the conversation. While anything is queued, a line sits above
+  the input box with the number waiting, the command being held, the seconds left, and the two answers
+  that matter, so a decision no longer needs the panel opened first. With twenty seconds left the line
+  changes to say it is about to time out. One button opens the approval page on the item.
+
+### Changed
+
+- The panel and that line read one poll, so the count they show cannot disagree.
+
 ## [0.21.1] - 2026-11-21
 
 ### Changed
