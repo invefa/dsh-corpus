@@ -7,13 +7,13 @@ Release builds for **Corpus**, a plugin for the DeepSeek Harness desktop app.
 The source is not published here. This repository carries the build, this readme and the
 [release notes](RELEASE_NOTES.md).
 
-Latest version: **0.25.3**
+Latest version: **0.29.0**
 
 ## Download
 
 | File |
 | --- |
-| `corpus-0.25.3-single.zip` |
+| `corpus-0.29.0-single.zip` |
 
 Every release ships one archive: a single-file build that runs as it is.
 
@@ -77,8 +77,13 @@ Patches are grouped per host build, one table per version. The repository carrie
 
 | Build | Notes |
 | --- | --- |
-| 0.3.0-rc.2 | The build the table is verified against today |
-| 0.3.0-rc.1 | Carries the same host text, so it reuses the same starting points |
+| 0.4.0-rc.2 | The build the table is verified against today; anchors checked and applied in a runtime snapshot |
+| 0.4.0-rc.1 | Its anchors were reworked and applied in a runtime snapshot |
+| 0.3.0-rc.5 | Anchors checked and applied in a runtime snapshot; shares its starting points with rc.4 |
+| 0.3.0-rc.4 | Same anchor results as rc.5, sharing the starting points |
+| 0.3.0-rc.3 | Same anchor results, sharing the starting points; verified on a real desktop install |
+| 0.3.0-rc.2 | Same host text as the two releases above, sharing the starting points; verified on a real desktop install |
+| 0.3.0-rc.1 | Same host text as the two releases above, sharing the starting points |
 | 0.2.2-rc.5 | Verified with a runtime snapshot |
 | 0.2.2-rc.3 | The base table; every other build describes its differences against this one |
 | 0.2.2-rc.1 | For older installations |
@@ -106,7 +111,7 @@ Remove the plugin from the profile, delete its folder, and restart the host.
 ## Requirements
 
 - Windows.
-- DeepSeek Harness desktop, builds 0.2.2-rc.1 through 0.3.0-rc.2; verified against 0.3.0-rc.2.
+- DeepSeek Harness desktop, builds 0.2.2-rc.1 through 0.4.0-rc.2; verified against 0.4.0-rc.2.
 
 ## Release notes
 

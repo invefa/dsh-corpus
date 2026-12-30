@@ -2,6 +2,65 @@
 
 [简体中文](RELEASE_NOTES.zh-CN.md)
 
+## [0.29.0] - 2026-12-30
+
+### Added
+
+- Support for DeepSeek Harness 0.4.0-rc.2. This build keeps the host text the previous table
+  anchors on: a check against the runtime snapshot reports the same 61 matches, 5 partial
+  matches and 24 absent entries as 0.4.0-rc.1, and applying wrote 35 patches, found 3 already
+  in place and failed on none.
+
+### Changed
+
+- The only target files that differ from 0.4.0-rc.1 are the build version stamp and one
+  conversation client bundle; neither loses a starting point.
+
+## [0.28.0] - 2026-12-29
+
+### Added
+
+- Support for DeepSeek Harness 0.4.0-rc.1. The approval gate, the identity removal, the
+  compaction pruner and the escalation wording now have starting points for the reshaped
+  code in this build. In a runtime snapshot, applying wrote 35 patches, found 3 already in
+  place and failed on none; reverting restored the tree.
+
+### Changed
+
+- The 0.4.0-rc.1 pack replaces only what changed; the 0.3.0 family keeps its own starting points.
+
+## [0.27.0] - 2026-12-25
+
+### Added
+
+- The patch table covers the 0.3.0-rc.4 and 0.3.0-rc.5 releases. The anchors were checked
+  against both builds: the same 61 entries match, the same 5 match partially and the same 24
+  are absent as on 0.3.0-rc.3, so both inherit the starting points already verified there. In
+  each runtime snapshot, applying wrote 35 entries, found 3 already present and failed on none.
+
+### Changed
+
+- The files that changed between those builds carry different code around the anchors, not
+  different starting text: shell tool validation and a pi-ai request file among them.
+
+## [0.26.1] - 2026-12-17
+
+### Fixed
+
+- The handoff no longer shows a console window. A scheduled task running a batch directly opens a
+  terminal in the interactive session. The task now starts a script host that has no console, and
+  that host runs the batch with its window hidden.
+- Ending the desktop shell targets its own process tree by pid; the image name is only a fallback
+  when that tree is already gone.
+
+## [0.26.0] - 2026-12-17
+
+### Added
+
+- The patch table covers the 0.3.0-rc.3 release. Its target files carry the same text as
+  0.3.0-rc.2, so every entry inherits the starting points already verified there; applying to that
+  build reports 35 in place, 3 already written, none failed.
+
 ## [0.25.3] - 2026-12-14
 
 ### Fixed
